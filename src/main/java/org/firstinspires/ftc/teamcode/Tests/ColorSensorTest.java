@@ -1,4 +1,4 @@
-/*package org.firstinspires.ftc.teamcode.Tests;
+package org.firstinspires.ftc.teamcode.Tests;
 
 import android.graphics.Color;
 
@@ -37,6 +37,7 @@ public class ColorSensorTest extends LinearOpMode {
            telemetry.addData("Valoare verde", green);
            telemetry.addData("Valoare rosu", red);
            telemetry.addData("Valoare albastru", blue);
+           telemetry.update();
 
            telemetry.update();
 
@@ -55,6 +56,3 @@ public class ColorSensorTest extends LinearOpMode {
         }
     }
 }
-
-
- */

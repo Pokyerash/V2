@@ -33,16 +33,16 @@ public class Drivetrain {
     }
 
     public void forward(){
-        LeftFront.setPower(0.7);
-        LeftBack.setPower(0.7);
-        RightFront.setPower(0.7);
-        RightBack.setPower(0.7);
-    }
-    public void backward(){
         LeftFront.setPower(-0.7);
         LeftBack.setPower(-0.7);
         RightFront.setPower(-0.7);
         RightBack.setPower(-0.7);
+    }
+    public void backward(){
+        LeftFront.setPower(0.7);
+        LeftBack.setPower(0.7);
+        RightFront.setPower(0.7);
+        RightBack.setPower(0.7);
     }
 
     public void rotateR(){

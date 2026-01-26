@@ -15,8 +15,6 @@ public class unAssortmentPentruTest {
 
 
         Sensor1 = hardwareMap.get(ColorSensor.class, "S1");
-        servoSebi = hardwareMap.get(Servo.class,"Sebicu");
-        servoSebi.setPosition(0);
 
 
     }

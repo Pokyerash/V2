@@ -1,8 +1,13 @@
-/*package org.firstinspires.ftc.teamcode.OPMODES;
+package org.firstinspires.ftc.teamcode.OPMODES;
+
+import static org.firstinspires.ftc.vision.opencv.PredominantColorProcessor.Swatch.PURPLE;
+
+import android.graphics.Color;
 
 import com.acmerobotics.dashboard.FtcDashboard;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.teamcode.HARDWARE.Assortment;
 import org.firstinspires.ftc.teamcode.HARDWARE.Drivetrain;
@@ -19,6 +24,20 @@ public class TeleOpAutomatizat extends LinearOpMode {
     Outtake out = new Outtake();
     Assortment assortment = new Assortment();
 
+    double CintegralSum = 0;
+    double CkP = 0.15;
+    double CkI = 0.05;
+    double CkD = 0;
+    private double ClastError = 0;
+    ElapsedTime Ctimer = new ElapsedTime();
+
+    double OintegralSum = 0;
+    double OkP = 0.15;
+    double OkI = 0.05;
+    double OkD = 0;
+    private double OlastError = 0;
+    ElapsedTime Otimer = new ElapsedTime();
+
     double forward, strafe, rotate;
 
     enum CollectState { Collect_START,
@@ -29,6 +48,28 @@ public class TeleOpAutomatizat extends LinearOpMode {
     enum ScoreState { Score_START,
         Score_NEXT,
         Score_STOP
+    }
+
+    public String detectArtefactColor() {
+
+        int red = assortment.Sensor1.red();
+        int green = assortment.Sensor1.green();
+        int blue = assortment.Sensor1.blue();
+
+        float hsv[] = new float[3];
+        Color.RGBToHSV(red * 8, green * 8, blue * 8, hsv);
+
+        float hue = hsv[0];
+
+        if (hue > 108 && hue < 170) {
+            return "GREEN";
+        }
+
+        if (hue > 185 && hue < 235 && blue > red) {
+            return "PURPLE";
+        }
+
+        return "NONE";
     }
 
     public void runOpMode(){
@@ -52,34 +93,39 @@ public class TeleOpAutomatizat extends LinearOpMode {
             drive.RightFront.setPower(-forward - strafe - rotate);
             drive.LeftFront.setPower(-forward + strafe + rotate);
 
-            int green = assortment.Sensor1.green();
-            int red = assortment.Sensor1.red();
-            int blue = assortment.Sensor1.blue();
+            String artefact = detectArtefactColor();
 
-            switch (collectState){ case Collect_START: if(gamepad2.right_trigger > 0){ in.Collect.setPower(0.6);}
-                                                       if(green > 90 || blue > 89 && red > 54){ assortment.Assortment1.setPosition(0.3);
-                                                             assortment.Assortment2.setPosition(0.3);
-                                                             collectState = CollectState.Collect_NEXT;}
-                                    break;
+            switch (collectState){ case Collect_START: if(gamepad2.right_trigger > 0 || gamepad1.right_trigger > 0) {
+                in.Collect.setPower(CPIPIDController(20000, in.Collect.getVelocity()));
+                if (artefact.equals("GREEN") || artefact.equals("PURPLE")) {
+                    assortment.Assortment1.setPosition(0.42);
+                    assortment.Assortment2.setPosition(0.42);
+                    collectState = CollectState.Collect_NEXT;
+                }
 
-                case Collect_NEXT: if(green > 90 || blue > 89 && red > 54){ assortment.Assortment1.setPosition(0.6);
-                                         assortment.Assortment2.setPosition(0.6);
+            }
+                break;
+
+                case Collect_NEXT:
+                    if(artefact.equals("GREEN") || artefact.equals("PURPLE")){
+                                         assortment.Assortment1.setPosition(0.79);
+                                         assortment.Assortment2.setPosition(0.79);
                                          collectState = CollectState.Collect_STOP;}
                 break;
 
-                case Collect_STOP: if(green > 90 || blue > 89 && red > 54){ in.Collect.setPower(0);
-                                         collectState = CollectState.Collect_START;}
+                case Collect_STOP: if(assortment.Assortment1.getPosition() == 0.79){
+                    if(artefact.equals("GREEN") || artefact.equals("PURPLE")){ in.Collect.setPower(0);
+                                         collectState = CollectState.Collect_START;}}
                 break;
-
             }
 
-            switch (scoreState){ case Score_START: if(gamepad2.y){ assortment.Assortment1.setPosition(0);
-                                                                   assortment.Assortment2.setPosition(0);
+            switch (scoreState){ case Score_START: if(gamepad2.triangle || gamepad1.triangle){ assortment.Assortment1.setPosition(0.048);
+                                                                   assortment.Assortment2.setPosition(0.048);
                                                                    sleep(1000);
                                                                    assortment.Up.setPosition(1);
                                                                    sleep(1000);
-                                                                   out.MOuttake1.setPower(1);
-                                                                   out.MOuttake2.setPower(1);
+                                                                   out.MOuttake1.setPower(CPIPIDController(20000, out.MOuttake1.getVelocity()));
+                                                                   out.MOuttake2.setPower(CPIPIDController(20000, out.MOuttake2.getVelocity()));
                                                                    scoreState = ScoreState.Score_NEXT;
             }
             break;
@@ -100,22 +146,88 @@ public class TeleOpAutomatizat extends LinearOpMode {
                     assortment.Assortment2.setPosition(0.3);
                     sleep(1000);
                     assortment.Up.setPosition(1);
+                    sleep(200);
+                    out.MOuttake1.setPower(0);
+                    out.MOuttake2.setPower(0);
+                    assortment.Up.setPosition(0);
+                    assortment.Assortment1.setPosition(0);
+                    assortment.Assortment2.setPosition(0);
                     scoreState = ScoreState.Score_START;
             break;
             }
 
-            if(gamepad2.dpad_down) {
-                in.Collect.setPower(0);
+            int r = assortment.Sensor1.red();
+            int g = assortment.Sensor1.green();
+            int b = assortment.Sensor1.blue();
+
+            float hsv[] = new float[3];
+            Color.RGBToHSV(r * 8, g * 8, b * 8, hsv);
+
+            float hue = hsv[0];
+            String detected = detectColor(hue, r, g, b);
+
+
+            //telemetry.addLine(String.valueOf(collectState));
+            //telemetry.update();
+
+            if(gamepad2.left_trigger > 0 || gamepad1.left_trigger > 0){
+            in.Collect.setPower(-CPIPIDController(20000, in.Collect.getVelocity()));
             }
 
-            if(gamepad2.dpad_up) {
+            if(gamepad2.touchpad || gamepad1.touchpad){
+                in.Collect.setPower(0);
                 out.MOuttake1.setPower(0);
                 out.MOuttake2.setPower(0);
+                collectState = CollectState.Collect_START;
+                scoreState = ScoreState.Score_START;
             }
+
+           if(gamepad2.dpad_down){
+               assortment.Assortment1.setPosition(0.048);
+               assortment.Assortment2.setPosition(0.048);
+           }
+
 
 
         }
     }
-}
 
- */
+    public double CPIPIDController (double Creference, double Cstate){
+        double Cerror = Creference - Cstate;
+        CintegralSum+=Cerror * Ctimer.seconds();
+        double Cderivative = (Cerror - ClastError) / Ctimer.seconds();
+        ClastError = Cerror;
+        Ctimer.reset();
+        double Coutput = (Cerror * CkP) + (Cderivative * CkD) + (CintegralSum * CkI);
+        return Coutput;
+    }
+
+    public double OPIPIDController (double Oreference, double Ostate){
+        double Oerror = Oreference - Ostate;
+        OintegralSum+=Oerror * Otimer.seconds();
+        double Oderivative = (Oerror - OlastError) / Otimer.seconds();
+        OlastError = Oerror;
+        Otimer.reset();
+        double Ooutput = (Oerror * OkP) + (Oderivative * OkD) + (OintegralSum * OkI);
+        return Ooutput;
+    }
+    private String detectColor(float hue, int r, int g, int b) {
+
+        if (hue > GREEN_HUE_MIN && hue < GREEN_HUE_MAX) {
+            return "GREEN";
+        }
+
+        if (hue > PURPLE_HUE_MIN && hue < PURPLE_HUE_MAX && b >= r) {
+            return "PURPLE";
+        }
+
+        return "NONE";
+    }
+
+    double GREEN_HUE_MIN = 156;
+    double GREEN_HUE_MAX = 160;
+
+    double PURPLE_HUE_MIN = 185;
+    double PURPLE_HUE_MAX = 235;
+
+}

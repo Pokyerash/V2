@@ -26,35 +26,37 @@ public class AutoAproapeTimp extends LinearOpMode {
         waitForStart();
         while (opModeIsActive()){
             drive.forward();
-            sleep(500);
+            sleep(1000);//1300
             drive.stop();
-            out.AOuttake.setPosition(0.8);
-            sleep(100);
-            out.MOuttake1.setPower(0.9);
-            out.MOuttake2.setPower(0.9);
-            sleep(100);
-            assort.Up.setPosition(0.7);
-            sleep(100);
-            assort.Up.setPosition(0.02);
-            sleep(100);
-            assort.Assortment1.setPosition(0.1);
-            assort.Assortment2.setPosition(0.1);
-            sleep(100);
-            assort.Up.setPosition(0.7);
-            sleep(100);
-            assort.Up.setPosition(0.02);
-            sleep(100);
-            assort.Assortment1.setPosition(0.2);
-            assort.Assortment2.setPosition(0.2);
-            sleep(100);
-            assort.Up.setPosition(0.7);
-            sleep(100);
-            assort.Up.setPosition(0.02);
-            sleep(100);
+            out.MOuttake1.setPower(0.8);
+            out.MOuttake2.setPower(0.8);
+            assort.Assortment1.setPosition(0.14);
+            assort.Assortment2.setPosition(0.14);
+            sleep(400);
+            assort.Up.setPosition(0.3);
+            sleep(600);
+            assort.Up.setPosition(0);
+            sleep(400);
+            assort.Assortment1.setPosition(0.50);
+            assort.Assortment2.setPosition(0.50);
+            sleep(500);
+            assort.Up.setPosition(0.3);
+            sleep(600);
+            assort.Up.setPosition(0);
+            sleep(400);
+            assort.Assortment1.setPosition(0.88);
+            assort.Assortment2.setPosition(0.88);
+            sleep(400);
+            assort.Up.setPosition(0.3);
+            sleep(600);
+            assort.Up.setPosition(0);
+            sleep(400);
             out.MOuttake1.setPower(0);
             out.MOuttake2.setPower(0);
+            assort.Assortment1.setPosition(0);
+            assort.Assortment2.setPosition(0);
+            sleep(2000000000);
             sleep(2000000000);
         }
     }
-
 }

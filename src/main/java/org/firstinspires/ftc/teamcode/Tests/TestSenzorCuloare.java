@@ -8,13 +8,13 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import org.firstinspires.ftc.teamcode.HARDWARE.unAssortmentPentruTest;
 
 @TeleOp(name = "Color Sensor Calibrare", group = "Testing")
-public class testSenzorCuloare extends LinearOpMode {
+public class TestSenzorCuloare extends LinearOpMode {
 
     unAssortmentPentruTest assortment = new unAssortmentPentruTest();
 
     // AICI modifici TU pragurile după ce vezi valorile
-    double GREEN_HUE_MIN = 108;
-    double GREEN_HUE_MAX = 170;
+    double GREEN_HUE_MIN = 156;
+    double GREEN_HUE_MAX = 160;
 
     double PURPLE_HUE_MIN = 185;
     double PURPLE_HUE_MAX = 235;

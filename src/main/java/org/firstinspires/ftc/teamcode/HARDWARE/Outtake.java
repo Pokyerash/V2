@@ -15,7 +15,7 @@ public class Outtake {
 
     public void initOuttake(HardwareMap hardwareMap){
 
-        AOuttake = hardwareMap.get(Servo.class, "Reglaj");
+        AOuttake = hardwareMap.get(Servo.class, "Unghi");
         TOuttake = hardwareMap.get(Servo.class, "GearOut");
         MOuttake1 = hardwareMap.get(DcMotorEx.class, "Outtake1");
         MOuttake2 = hardwareMap.get(DcMotorEx.class, "Outtake2");

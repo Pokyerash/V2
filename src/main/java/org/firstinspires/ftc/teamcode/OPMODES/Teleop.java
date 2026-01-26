@@ -1,8 +1,8 @@
 package org.firstinspires.ftc.teamcode.OPMODES;
 
+import com.acmerobotics.dashboard.FtcDashboard;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
-import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.teamcode.HARDWARE.Drivetrain;
@@ -32,17 +32,19 @@ public class Teleop extends LinearOpMode{
     private double OlastError = 0;
     ElapsedTime Otimer = new ElapsedTime();
 
-    int a = 0;
+    FtcDashboard dash = FtcDashboard.getInstance();
 
     double forward, strafe, rotate;
 
     public void runOpMode(){
 
+        ElapsedTime kiribati = new ElapsedTime();
         drivetrain.initDrivetrain(hardwareMap);
         intake.initIntake(hardwareMap);
         outtake.initOuttake(hardwareMap);
         assortment.initAssortment(hardwareMap);
         int a = 0;
+        kiribati.time();
 
         waitForStart();
         while (opModeIsActive() && !isStopRequested()) {
@@ -51,58 +53,94 @@ public class Teleop extends LinearOpMode{
             rotate = gamepad1.right_stick_x;
             strafe = gamepad1.left_stick_x;
 
-            drivetrain.LeftBack.setPower(-forward - strafe + rotate);
+            drivetrain.LeftBack.setPower(-forward + strafe + rotate);
             drivetrain.RightBack.setPower(-forward + strafe - rotate);
             drivetrain.RightFront.setPower(-forward - strafe - rotate);
-            drivetrain.LeftFront.setPower(-forward + strafe + rotate);
+            drivetrain.LeftFront.setPower(-forward - strafe + rotate);
 
-            if(gamepad1.right_trigger > 0 || gamepad2.right_trigger > 0){
+            if(gamepad2.right_trigger > 0 || gamepad1.right_trigger > 0){
                 intake.Collect.setPower(CPIPIDController(20000, intake.Collect.getVelocity()));
             }
 
-            if(gamepad1.left_trigger > 0 || gamepad2.left_trigger > 0){
+            if(gamepad2.left_trigger > 0|| gamepad1.left_trigger > 0){
                 intake.Collect.setPower(-CPIPIDController(20000, intake.Collect.getVelocity()));
             }
 
-            if(gamepad1.right_bumper || gamepad2.y){
-                outtake.MOuttake1.setPower(OPIPIDController(20000, intake.Collect.getVelocity()));
-                outtake.MOuttake2.setPower(OPIPIDController(20000, intake.Collect.getVelocity()));
+            if(gamepad2.triangle || gamepad1.right_bumper){
+                outtake.MOuttake1.setPower(OPIPIDController(2296, outtake.MOuttake1.getVelocity()));
+                outtake.MOuttake2.setPower(OPIPIDController(2296, outtake.MOuttake2.getVelocity()));
+                intake.Collect.setPower(CPIPIDController(20000, intake.Collect.getVelocity()));
             }
 
-            if(gamepad1.dpad_left){
-                assortment.Assortment1.setPosition(0);
-                assortment.Assortment2.setPosition(0);
+            if(gamepad2.right_stick_button){
+                outtake.MOuttake1.setPower(OPIPIDController(2296, outtake.MOuttake1.getVelocity()));
+                outtake.MOuttake2.setPower(OPIPIDController(2296, outtake.MOuttake2.getVelocity()));
+                intake.Collect.setPower((CPIPIDController(20000, intake.Collect.getVelocity())));
             }
 
-            if(gamepad1.dpad_down){
-                assortment.Assortment1.setPosition(0.467);
-                assortment.Assortment2.setPosition(0.467);
+            if(gamepad1.left_bumper){
+                outtake.MOuttake1.setPower(-OPIPIDController(2296, outtake.MOuttake1.getVelocity()));
+                outtake.MOuttake2.setPower(-OPIPIDController(2296, outtake.MOuttake2.getVelocity()));
             }
 
-            if(gamepad1.dpad_right){
-                assortment.Assortment1.setPosition(0.917);
-                assortment.Assortment2.setPosition(0.917);
+            if(gamepad2.dpad_left || gamepad1.dpad_left){
+                assortment.Assortment1.setPosition(0.048);
+                assortment.Assortment2.setPosition(0.048);
             }
 
-            if(gamepad1.touchpad || gamepad2.touchpad){
+            if(gamepad2.dpad_down || gamepad1.dpad_down){
+                assortment.Assortment1.setPosition(0.42);
+                assortment.Assortment2.setPosition(0.42);
+            }
+
+            if(gamepad2.dpad_right || gamepad1.dpad_right){
+                assortment.Assortment1.setPosition(0.79);
+                assortment.Assortment2.setPosition(0.79);
+            }
+
+            if(gamepad2.touchpad || gamepad1.touchpad){
                 intake.Collect.setPower(0);
-            }
-
-            if(gamepad1.touchpad_finger_2 || gamepad2.touchpad_finger_2){
                 outtake.MOuttake1.setPower(0);
                 outtake.MOuttake2.setPower(0);
             }
 
-            if(gamepad1.circle || gamepad2.circle){
-                assortment.Up.setPosition(1);
+            if(gamepad2.a || gamepad1.square){
+                assortment.Assortment1.setPosition(0.50);
+                assortment.Assortment2.setPosition(0.50);
             }
 
-            if(gamepad2.dpad_left){
+            if(gamepad2.circle || gamepad1.cross){
+                assortment.Assortment1.setPosition(0.14);
+                assortment.Assortment2.setPosition(0.14);
+            }
+
+            if(gamepad2.square || gamepad1.circle){
+                assortment.Assortment1.setPosition(0.88);
+                assortment.Assortment2.setPosition(0.88);
+            }
+
+            if((gamepad2.left_stick_y > 0 || gamepad1.dpad_up)){
+                assortment.Up.setPosition(0);
+
+            }
+
+            if(kiribati.milliseconds()>300){
                 assortment.Up.setPosition(0);
             }
 
 
+            if(gamepad2.left_stick_y < 0 || gamepad1.triangle){
+                assortment.Up.setPosition(0.3);
+                kiribati.reset();
+            }
 
+            if(gamepad1.share){
+                outtake.AOuttake.setPosition(0.98);
+            }
+
+            if(gamepad1.options){
+                outtake.AOuttake.setPosition(0.45);
+            }
 
         }
     }
