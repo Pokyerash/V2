@@ -1,5 +1,9 @@
 package org.firstinspires.ftc.teamcode.HARDWARE;
 
+import androidx.annotation.NonNull;
+
+import com.acmerobotics.dashboard.telemetry.TelemetryPacket;
+import com.acmerobotics.roadrunner.Action;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
@@ -31,4 +35,80 @@ public class Outtake {
         AOuttake.setPosition(0.98);
         TOuttake.setPosition(0.5);
     }
+
+    public class StartOuttakeF implements Action {
+        @Override
+        public boolean run(@NonNull TelemetryPacket telemetryPacket) {
+            MOuttake1.setPower(1);
+            MOuttake2.setPower(1);
+            return false;
+        }
+    }
+
+    public Action StartOuttakeF(){
+        return new StartOuttakeF();
+    }
+
+    public class StartOuttakeC implements Action {
+        @Override
+        public boolean run(@NonNull TelemetryPacket telemetryPacket) {
+            MOuttake1.setPower(0.8);
+            MOuttake2.setPower(0.8);
+            return false;
+        }
+    }
+
+    public Action StartOuttakeC(){
+        return new StartOuttakeC();
+    }
+
+    public class StopOuttake implements Action {
+        @Override
+        public boolean run(@NonNull TelemetryPacket telemetryPacket) {
+            MOuttake1.setPower(0);
+            MOuttake2.setPower(0);
+            return false;
+        }
+    }
+
+    public Action StopOuttake(){
+        return new StopOuttake();
+    }
+
+    public class ARed implements Action {
+        @Override
+        public boolean run(@NonNull TelemetryPacket telemetryPacket) {
+            TOuttake.setPosition(1);
+            return false;
+        }
+    }
+
+    public Action ARed(){
+        return new ARed();
+    }
+
+    public class ABlue implements Action {
+        @Override
+        public boolean run(@NonNull TelemetryPacket telemetryPacket) {
+            TOuttake.setPosition(0);
+            return false;
+        }
+    }
+
+    public Action ABlue(){
+        return new ABlue();
+    }
+
+    public class AReset implements Action {
+        @Override
+        public boolean run(@NonNull TelemetryPacket telemetryPacket) {
+            TOuttake.setPosition(0.5);
+            return false;
+        }
+    }
+
+    public Action AReset(){
+        return new AReset();
+    }
+
 }

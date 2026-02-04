@@ -38,8 +38,11 @@ public class TeleOpSemiAutomatizat extends LinearOpMode {
 
     enum ScoreState { Score_START,
         Score_NEXT,
-        Score_STOP
+        Score_STOP,
+        Score_DO_START_SEQUENCE
     }
+
+    double currenttime;
 
     ElapsedTime timer = new ElapsedTime();
 
@@ -48,7 +51,7 @@ public class TeleOpSemiAutomatizat extends LinearOpMode {
         drive.initDrivetrain(hardwareMap);
         in.initIntake(hardwareMap);
         out.initOuttake(hardwareMap);
-        assortment.initAssortment(hardwareMap);
+        assortment.initAssortmentT(hardwareMap);
         ScoreState scoreState = ScoreState.Score_START;
 
         waitForStart();
@@ -58,64 +61,62 @@ public class TeleOpSemiAutomatizat extends LinearOpMode {
             rotate = gamepad1.right_stick_x;
             strafe = gamepad1.left_stick_x;
 
-            drive.LeftBack.setPower(-forward + strafe + rotate);
+            drive.LeftBack.setPower(-forward - strafe + rotate);
             drive.RightBack.setPower(-forward + strafe - rotate);
             drive.RightFront.setPower(-forward - strafe - rotate);
-            drive.LeftFront.setPower(-forward - strafe + rotate);
+            drive.LeftFront.setPower(-forward + strafe + rotate);
 
             switch (scoreState) {
-                case Score_START: if(gamepad2.triangle || gamepad1.right_bumper){
-                    timer.reset();
-                    out.MOuttake1.setPower(OPIPIDController(2296, out.MOuttake1.getVelocity()));
-                    out.MOuttake2.setPower(OPIPIDController(2296, out.MOuttake2.getVelocity()));
-                    assortment.Assortment1.setPosition(0.88);
-                    assortment.Assortment2.setPosition(0.88);
-                    if(timer.seconds() == 0.01) {
-                        assortment.Up.setPosition(0.3);
+                case Score_START:
+                    if (gamepad2.triangle || gamepad1.right_bumper) {
+                        // Pasul 1: Pornim motoarele și setăm poziția inițială
+                        out.MOuttake1.setPower(OPIPIDController(2296, out.MOuttake1.getVelocity()));
+                        out.MOuttake2.setPower(OPIPIDController(2296, out.MOuttake2.getVelocity()));
+                        assortment.Assortment1.setPosition(0.88);
+                        assortment.Assortment2.setPosition(0.88);
+
+                        // PORNEȘTE TIMER-UL și treci la starea de execuție
                         timer.reset();
-                    }
-                    if(timer.seconds() == 0.04) {
-                        assortment.Up.setPosition(0);
-                    }
-                    scoreState = ScoreState.Score_NEXT;
-                }
-                break;
-                case Score_NEXT:
-                    timer.reset();
-                    if(timer.seconds() == 0.1) {
-                        assortment.Assortment1.setPosition(0.50);
-                        assortment.Assortment2.setPosition(0.50);
-                        timer.reset();
-                    }
-                    if(timer.seconds() == 0.04) {
-                        assortment.Up.setPosition(0.3);
-                        timer.reset();
-                    }
-                    if(timer.seconds() == 0.04) {
-                    assortment.Up.setPosition(0);
-                        timer.reset();
-                    }
-                    if (timer.seconds() == 0.01) {
-                        scoreState = ScoreState.Score_STOP;
+                        scoreState = ScoreState.Score_DO_START_SEQUENCE;
                     }
                     break;
-                case Score_STOP:
-                    timer.reset();
-                    if(timer.seconds() == 0.1) {
-                        assortment.Assortment1.setPosition(0.14);
-                        assortment.Assortment2.setPosition(0.14);
-                        timer.reset();
-                    }
-                    if(timer.seconds() == 0.04) {
+
+                case Score_DO_START_SEQUENCE:
+                    // Aici lăsăm timpul să curgă fără să resetăm timer-ul la fiecare loop
+                    double time = timer.milliseconds();
+
+                    if (time >= 200 && time < 250) {
                         assortment.Up.setPosition(0.3);
-                        timer.reset();
                     }
-                    if(timer.seconds() == 0.04) {
+
+                    if (time >= 300 && time < 350) {
                         assortment.Up.setPosition(0);
-                        out.MOuttake1.setPower(0);
-                        out.MOuttake2.setPower(0);
                     }
-                        scoreState = ScoreState.Score_START;
+
+                    if (time >= 300) {
+                        // Abia după ce s-a terminat secvența de timp, trecem la NEXT
+                        timer.reset();
+                        scoreState = ScoreState.Score_NEXT;
+                    }
+                    break;
+
+                case Score_NEXT:
+                    double timeNext = timer.milliseconds();
+
+                    if (timeNext >= 100) {
+                        assortment.Assortment1.setPosition(0.50);
+                        assortment.Assortment2.setPosition(0.50);
+                    }
+
+                    if (timeNext >= 400) {
+                        assortment.Up.setPosition(0.3);
+                    }
+
+                    if (timeNext >= 500) {
+                        assortment.Up.setPosition(0);
+                        timer.reset();
+                        scoreState = ScoreState.Score_STOP;
+                    }
                     break;
             }
 

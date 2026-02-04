@@ -69,7 +69,10 @@ public final class TuningOpModes {
     }
 
     private static PinpointView makePinpointView(PinpointLocalizer pl) {
+
+          pl.driver.resetPosAndIMU();
         return new PinpointView() {
+
             GoBildaPinpointDriver.EncoderDirection parDirection = pl.initialParDirection;
             GoBildaPinpointDriver.EncoderDirection perpDirection = pl.initialPerpDirection;
 

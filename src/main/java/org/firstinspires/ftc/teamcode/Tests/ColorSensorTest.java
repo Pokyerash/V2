@@ -25,7 +25,7 @@ public class ColorSensorTest extends LinearOpMode {
         drivetrain.initDrivetrain(hardwareMap);
         intake.initIntake(hardwareMap);
         outtake.initOuttake(hardwareMap);
-        assortment.initAssortment(hardwareMap);
+        assortment.initAssortmentT(hardwareMap);
 
         waitForStart();
         while(opModeIsActive()){

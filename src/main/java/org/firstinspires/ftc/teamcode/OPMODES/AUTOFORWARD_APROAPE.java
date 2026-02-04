@@ -15,10 +15,10 @@ public class AUTOFORWARD_APROAPE extends LinearOpMode {
 
     Outtake out = new Outtake();
     Intake in = new Intake();
-    Drivetrain drive =  new Drivetrain();
+    Drivetrain drive = new Drivetrain();
     Assortment assort = new Assortment();
 
-    public void runOpMode(){
+    public void runOpMode() {
 
         out.initOuttake(hardwareMap);
         in.initIntake(hardwareMap);
@@ -35,21 +35,22 @@ public class AUTOFORWARD_APROAPE extends LinearOpMode {
         assort.Up.setPosition(0.02);
 
         waitForStart();
-        while(opModeIsActive()){
-            drive.backward();
+        while (opModeIsActive()) {
+            out.MOuttake1.setPower(0.77);
+            out.MOuttake2.setPower(0.77);
+            drive.forward();
             sleep(950);
             drive.stop();
-            out.MOuttake1.setPower(0.74);
-            out.MOuttake2.setPower(0.74);
-            assort.Assortment1.setPosition(0.14);
-            assort.Assortment2.setPosition(0.14);
+            drive.rotateL();
+            sleep(44);
+            drive.stop();
+            assort.Assortment1.setPosition(0.12);
+            assort.Assortment2.setPosition(0.12);
             sleep(500);
             assort.Up.setPosition(0.3);
             sleep(600);
             assort.Up.setPosition(0);
             sleep(300);
-            out.MOuttake1.setPower(0.74);
-            out.MOuttake2.setPower(0.74);
             assort.Assortment1.setPosition(0.5);
             assort.Assortment2.setPosition(0.5);
             sleep(500);
@@ -57,22 +58,72 @@ public class AUTOFORWARD_APROAPE extends LinearOpMode {
             sleep(600);
             assort.Up.setPosition(0);
             sleep(300);
-            out.MOuttake1.setPower(0.74);
-            out.MOuttake2.setPower(0.74);
-            assort.Assortment1.setPosition(0.88);
-            assort.Assortment2.setPosition(0.88);
+            assort.Assortment1.setPosition(0.85);
+            assort.Assortment2.setPosition(0.85);
             sleep(500);
             assort.Up.setPosition(0.3);
             sleep(600);
             assort.Up.setPosition(0);
-            sleep(400);
-            sleep(400);
-            drive.rotateL();
-            sleep(350);
-            drive.backward();
+            sleep(300);
+            out.MOuttake2.setPower(0);
+            out.MOuttake1.setPower(0);
+            drive.rotateR();
+            sleep(205);
+            drive.stop();
+            sleep(100);
+            drive.strafeR();
+            sleep(300);
+            drive.stop();
+            sleep(100);
+            in.Collect.setPower(1);
+            drive.backward2();
+            assort.Assortment1.setPosition(0.048);
+            assort.Assortment2.setPosition(0.048);
+            sleep(2540);
+            assort.Assortment1.setPosition(0.42);
+            assort.Assortment2.setPosition(0.42);
             sleep(600);
+            assort.Assortment1.setPosition(0.79);
+            assort.Assortment2.setPosition(0.79);
+            sleep(790);
+            drive.forward();
+            sleep(520);
+            drive.rotateL();
+            sleep(238);
+            out.MOuttake1.setPower(0.83);
+            out.MOuttake2.setPower(0.83);
+            drive.strafeL();
+            sleep(160);
+            drive.stop();
+            assort.Assortment1.setPosition(0.85);
+            assort.Assortment2.setPosition(0.85);
+            sleep(500);
+            assort.Up.setPosition(0.3);
+            sleep(600);
+            assort.Up.setPosition(0);
+            sleep(300);
+            assort.Assortment1.setPosition(0.5);
+            assort.Assortment2.setPosition(0.5);
+            sleep(500);
+            assort.Up.setPosition(0.3);
+            sleep(600);
+            assort.Up.setPosition(0);
+            sleep(300);
+            assort.Assortment1.setPosition(0.12);
+            assort.Assortment2.setPosition(0.12);
+            sleep(500);
+            assort.Up.setPosition(0.3);
+            sleep(600);
+            assort.Up.setPosition(0);
+            sleep(300);
+            out.MOuttake2.setPower(0);
+            out.MOuttake1.setPower(0);
+            in.Collect.setPower(0);
+            drive.strafeR();
+            sleep(250);
             drive.stop();
             sleep(300000000);
+
         }
     }
 }

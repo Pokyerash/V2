@@ -8,8 +8,8 @@ import org.firstinspires.ftc.teamcode.HARDWARE.Drivetrain;
 import org.firstinspires.ftc.teamcode.HARDWARE.Intake;
 import org.firstinspires.ftc.teamcode.HARDWARE.Outtake;
 
-@Autonomous(name = "DEPARTE")
-public class AutoDeparteTimp extends LinearOpMode {
+@Autonomous(name = "DEPARTEROSU")
+public class AutoDeparteRosu extends LinearOpMode {
 
     Assortment assort = new Assortment();
     Drivetrain drive = new Drivetrain();
@@ -18,41 +18,45 @@ public class AutoDeparteTimp extends LinearOpMode {
 
     public void runOpMode() {
 
-        assort.initAssortment(hardwareMap);
+        assort.initAssortmentA(hardwareMap);
         drive.initDrivetrain(hardwareMap);
         in.initIntake(hardwareMap);
         out.initOuttake(hardwareMap);
 
         waitForStart();
         while (opModeIsActive()) {
-            out.MOuttake1.setPower(1);
-            out.MOuttake2.setPower(1);
-            assort.Assortment1.setPosition(0.14);
-            assort.Assortment2.setPosition(0.14);
-            sleep(400);
-            assort.Up.setPosition(0.3);
-            sleep(400);
-            assort.Up.setPosition(0);
-            sleep(400);
-            assort.Assortment1.setPosition(0.50);
-            assort.Assortment2.setPosition(0.50);
+            out.TOuttake.setPosition(0.2);
+            out.MOuttake1.setPower(0.966);
+            out.MOuttake2.setPower(0.966);
+            sleep(200);
+            assort.Assortment1.setPosition(0.12);
+            assort.Assortment2.setPosition(0.12);
             sleep(500);
             assort.Up.setPosition(0.3);
-            sleep(100);
+            sleep(600);
             assort.Up.setPosition(0);
-            sleep(400);
-            assort.Assortment1.setPosition(0.88);
-            assort.Assortment2.setPosition(0.88);
-            sleep(400);
+            sleep(300);
+            assort.Assortment1.setPosition(0.5);
+            assort.Assortment2.setPosition(0.5);
+            sleep(500);
             assort.Up.setPosition(0.3);
-            sleep(400);
+            sleep(600);
             assort.Up.setPosition(0);
-            sleep(400);
-            out.MOuttake1.setPower(0);
+            out.TOuttake.setPosition(0.17);
+            sleep(300);
+            assort.Assortment1.setPosition(0.85);
+            assort.Assortment2.setPosition(0.85);
+            sleep(500);
+            assort.Up.setPosition(0.3);
+            sleep(600);
+            assort.Up.setPosition(0);
+            sleep(300);
             out.MOuttake2.setPower(0);
-            assort.Assortment1.setPosition(0);
-            assort.Assortment2.setPosition(0);
-            sleep(2000000000);
+            out.MOuttake1.setPower(0);
+            drive.strafeR();
+            sleep(800);
+            drive.stop();
+            sleep(300000000);
         }
     }
 }

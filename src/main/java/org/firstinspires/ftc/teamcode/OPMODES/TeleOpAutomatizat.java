@@ -77,7 +77,7 @@ public class TeleOpAutomatizat extends LinearOpMode {
         drive.initDrivetrain(hardwareMap);
         in.initIntake(hardwareMap);
         out.initOuttake(hardwareMap);
-        assortment.initAssortment(hardwareMap);
+        assortment.initAssortmentT(hardwareMap);
         CollectState collectState = CollectState.Collect_START;
         ScoreState scoreState = ScoreState.Score_START;
 
