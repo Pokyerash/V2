@@ -6,8 +6,10 @@ import com.acmerobotics.dashboard.FtcDashboard;
 import com.acmerobotics.dashboard.config.Config;
 import com.acmerobotics.dashboard.telemetry.TelemetryPacket;
 import com.acmerobotics.roadrunner.Action;
+import com.acmerobotics.roadrunner.ParallelAction;
 import com.acmerobotics.roadrunner.Pose2d;
 import com.acmerobotics.roadrunner.SequentialAction;
+import com.acmerobotics.roadrunner.SleepAction;
 import com.acmerobotics.roadrunner.TrajectoryActionBuilder;
 import com.acmerobotics.roadrunner.Vector2d;
 import com.acmerobotics.roadrunner.ftc.Actions;
@@ -76,26 +78,68 @@ public class AUTODEPARTEROSU1 extends LinearOpMode {
             if (detectionCase == 1) {motif = Motif.MOTIF_1;}
 
             TrajectoryActionBuilder pos3_1 = drive.actionBuilder(initialPose)
-                    .lineToY(-44.8)
-                    .afterTime(0.5, tempMarker);
+                    .lineToYConstantHeading(-56.8);
+            Pose2d endPos3_1 = new Pose2d(10.12, -56.8, Math.toRadians(90));
 
-            waitForStart();
+            TrajectoryActionBuilder posback3_1 = drive.actionBuilder(endPos3_1)
+                    .lineToYConstantHeading(-52.8);
+            Pose2d endPosback3_1 = new Pose2d(10.12, -52.8, Math.toRadians(90));
+
+            TrajectoryActionBuilder pos3_2 = drive.actionBuilder(endPosback3_1)
+                    .turnTo(Math.toRadians(0))
+                    .waitSeconds(1)
+                    .lineToYConstantHeading(-36.4);
+            Pose2d endPos3_2 = new Pose2d(10.12, -36.4, Math.toRadians(0));
+
+            TrajectoryActionBuilder posback3_2 = drive.actionBuilder(endPos3_2)
+                            .lineToXConstantHeading(-30);
+
+
+        waitForStart();
             while (opModeIsActive() && !isStopRequested()) {
 
                 switch (motif) { case MOTIF_3:
 
                     Action trajectory1 = pos3_1.build();
+                    Action trajectory1_1 = posback3_1.build();
+                    Action trajectory2 = pos3_2.build();
+                    Action trajectory2_1 = posback3_2.build();
+
+                    Actions.runBlocking(
+                            new ParallelAction(
+                                    trajectory1,
+                                    out.StartOuttakeF(),
+                                    out.ARed()
+                            )
+                    );
 
                     Actions.runBlocking(
                             new SequentialAction(
-                                    trajectory1,
-
-
+                                    new SleepAction(1),
                                     assort.Shoot1(),
-                                    assort.RiseUp()
+                                    assort.RiseUp(),
+                                    new SleepAction(0.3),
+                                    assort.GoDown(),
+                                    trajectory1_1,
+                                    new SleepAction(0.3),
+                                    assort.Shoot2(),
+                                    new SleepAction(0.5),
+                                    assort.RiseUp(),
+                                    new SleepAction(0.3),
+                                    assort.GoDown(),
+                                    new SleepAction(0.3),
+                                    assort.Shoot3(),
+                                    new SleepAction(0.5),
+                                    assort.RiseUp(),
+                                    new SleepAction(0.3),
+                                    assort.GoDown(),
+                                    trajectory2
+                                   // trajectory2_1
 
                             )
                     );
+
+
 
                     break;
 
@@ -103,7 +147,7 @@ public class AUTODEPARTEROSU1 extends LinearOpMode {
 
 
                 }
-
+                sleep(300000000);
 
 
 

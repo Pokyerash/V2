@@ -56,6 +56,12 @@ public class Drivetrain {
         RightFront.setPower(0.19);
         RightBack.setPower(0.19);
     }
+    public void backward3(){
+        LeftFront.setPower(0.25);
+        LeftBack.setPower(0.25);
+        RightFront.setPower(0.25);
+        RightBack.setPower(0.25);
+    }
 
     public void rotateR(){
         LeftFront.setPower(0.7);

@@ -39,8 +39,8 @@ public class Outtake {
     public class StartOuttakeF implements Action {
         @Override
         public boolean run(@NonNull TelemetryPacket telemetryPacket) {
-            MOuttake1.setPower(1);
-            MOuttake2.setPower(1);
+            MOuttake1.setPower(0.95);
+            MOuttake2.setPower(0.95);
             return false;
         }
     }
@@ -75,7 +75,7 @@ public class Outtake {
         return new StopOuttake();
     }
 
-    public class ARed implements Action {
+    public class ABlue implements Action {
         @Override
         public boolean run(@NonNull TelemetryPacket telemetryPacket) {
             TOuttake.setPosition(1);
@@ -83,20 +83,20 @@ public class Outtake {
         }
     }
 
-    public Action ARed(){
-        return new ARed();
+    public Action ABlue(){
+        return new ABlue();
     }
 
-    public class ABlue implements Action {
+    public class ARed implements Action {
         @Override
         public boolean run(@NonNull TelemetryPacket telemetryPacket) {
-            TOuttake.setPosition(0);
+            TOuttake.setPosition(0.25);//28
             return false;
         }
     }
 
-    public Action ABlue(){
-        return new ABlue();
+    public Action ARed(){
+        return new ARed();
     }
 
     public class AReset implements Action {
