@@ -38,11 +38,11 @@ public class Assortment {
         Assortment1 = hardwareMap.get(Servo.class, "A1");
         Assortment2 = hardwareMap.get(Servo.class, "A2");
 
-        Sensor1 = hardwareMap.get(ColorSensor.class, "S1");
-        //Sensor2 = hardwareMap.get(ColorSensor.class, "S2");
+        Sensor1 = hardwareMap.get(ColorSensor.class, "S1"); // intake
+        Sensor2 = hardwareMap.get(ColorSensor.class, "S2"); //outtake
 
-        Assortment1.setPosition(0.048);
-        Assortment2.setPosition(0.048);
+        //Assortment1.setPosition(0.048);
+        //Assortment2.setPosition(0.048);
         Up.setPosition(0.02);
 
     }

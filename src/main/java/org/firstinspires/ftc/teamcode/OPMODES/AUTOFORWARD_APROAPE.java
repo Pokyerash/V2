@@ -36,13 +36,13 @@ public class AUTOFORWARD_APROAPE extends LinearOpMode {
 
         waitForStart();
         while (opModeIsActive()) {
-            out.MOuttake1.setPower(0.80);
-            out.MOuttake2.setPower(0.80);
+            out.MOuttake1.setPower(0.76);
+            out.MOuttake2.setPower(0.76);
             drive.forward();
             sleep(950);
             drive.stop();
             drive.rotateL();
-            sleep(35);
+            sleep(25);
             drive.stop();                              //incepe aruncarea preload
             assort.Assortment1.setPosition(0.12);
             assort.Assortment2.setPosition(0.12);
@@ -72,7 +72,7 @@ public class AUTOFORWARD_APROAPE extends LinearOpMode {
             drive.stop();
             sleep(100);
             drive.strafeR();
-            sleep(350);
+            sleep(325);
             drive.stop();
             sleep(100);
             in.Collect.setPower(1);               //colectare primele 3
@@ -90,8 +90,8 @@ public class AUTOFORWARD_APROAPE extends LinearOpMode {
             sleep(520);
             drive.rotateL();
             sleep(220);
-            out.MOuttake1.setPower(0.83);      //aruncare primele 3 de pe linie
-            out.MOuttake2.setPower(0.83);
+            out.MOuttake1.setPower(0.85);      //aruncare primele 3 de pe linie
+            out.MOuttake2.setPower(0.85);
             drive.strafeL();
             sleep(180);
             drive.stop();
@@ -119,20 +119,20 @@ public class AUTOFORWARD_APROAPE extends LinearOpMode {
             out.MOuttake2.setPower(0);
             out.MOuttake1.setPower(0);
             in.Collect.setPower(0);
-            drive.rotateR();
+            drive.rotateR();              //aliniere colect linea 2
             sleep(220);
             drive.stop();
             drive.strafeR();
-            sleep(900);
+            sleep(650);
             drive.stop();
             drive.rotateL();
-            sleep(100);
+            sleep(35);
             drive.stop();
             in.Collect.setPower(1);                        //caolectare a doua linie 3 bile
             drive.backward2();
             assort.Assortment1.setPosition(0.79);
             assort.Assortment2.setPosition(0.79);
-            sleep(2540);
+            sleep(2340);
             assort.Assortment1.setPosition(0.42);
             assort.Assortment2.setPosition(0.42);
             sleep(600);
@@ -142,15 +142,16 @@ public class AUTOFORWARD_APROAPE extends LinearOpMode {
             drive.forward();
             sleep(300);
             drive.strafeL();
-            sleep(1300);
+            sleep(1220);
             drive.rotateL();
-            sleep(150);
+            sleep(100);
             drive.stop();
             out.MOuttake1.setPower(0.83);      //aruncare a doua linie 3 bile
             out.MOuttake2.setPower(0.83);
             assort.Assortment1.setPosition(0.12);
             assort.Assortment2.setPosition(0.12);
             sleep(500);
+
             assort.Up.setPosition(0.3);
             sleep(600);
             assort.Up.setPosition(0);

@@ -61,7 +61,7 @@ public class TeleOpAutomatizat extends LinearOpMode {
 
         float hue = hsv[0];
 
-        if (hue > 108 && hue < 170) {
+        if (hue > 154 && hue < 170) { //156
             return "GREEN";
         }
 
@@ -119,6 +119,9 @@ public class TeleOpAutomatizat extends LinearOpMode {
                 break;
             }
 
+
+
+
             switch (scoreState){ case Score_START: if(gamepad2.triangle || gamepad1.triangle){ assortment.Assortment1.setPosition(0.048);
                                                                    assortment.Assortment2.setPosition(0.048);
                                                                    sleep(1000);
@@ -167,8 +170,16 @@ public class TeleOpAutomatizat extends LinearOpMode {
             String detected = detectColor(hue, r, g, b);
 
 
-            //telemetry.addLine(String.valueOf(collectState));
-            //telemetry.update();
+            telemetry.addLine(String.valueOf(collectState));
+            telemetry.update();
+            telemetry.addLine("Culoare");
+            if(artefact.equals("GREEN")){
+                telemetry.addLine("GALBEN");
+            }
+
+            if(artefact.equals("PURPLE")){
+                telemetry.addLine("PORTOCALIU");
+            }
 
             if(gamepad2.left_trigger > 0 || gamepad1.left_trigger > 0){
             in.Collect.setPower(-CPIPIDController(20000, in.Collect.getVelocity()));
@@ -182,10 +193,21 @@ public class TeleOpAutomatizat extends LinearOpMode {
                 scoreState = ScoreState.Score_START;
             }
 
-           if(gamepad2.dpad_down){
-               assortment.Assortment1.setPosition(0.048);
-               assortment.Assortment2.setPosition(0.048);
-           }
+
+            if(gamepad2.dpad_right || gamepad1.dpad_right){
+                assortment.Assortment1.setPosition(0.048);
+                assortment.Assortment2.setPosition(0.048);
+            }
+
+            if(gamepad2.dpad_down || gamepad1.dpad_down){
+                assortment.Assortment1.setPosition(0.42);
+                assortment.Assortment2.setPosition(0.42);
+            }
+
+            if(gamepad2.dpad_left || gamepad1.dpad_left){
+                assortment.Assortment1.setPosition(0.79);
+                assortment.Assortment2.setPosition(0.79);
+            }
 
 
 

@@ -25,11 +25,11 @@ public class AutoDeparteAlbastru extends LinearOpMode {
 
         waitForStart();
         while (opModeIsActive()) {
-            out.MOuttake1.setPower(0.94);
-            out.MOuttake2.setPower(0.94);
-            out.TOuttake.setPosition(0.82);
+            out.MOuttake1.setPower(0.98);
+            out.MOuttake2.setPower(0.98);
+            out.TOuttake.setPosition(0.8);
             drive.backward();
-            sleep(440);
+            sleep(425);
             drive.strafeL();
             sleep(140);
             drive.rotateL();
@@ -43,8 +43,8 @@ public class AutoDeparteAlbastru extends LinearOpMode {
             sleep(600);
             assort.Up.setPosition(0);
             out.TOuttake.setPosition(0.8);
-            out.MOuttake1.setPower(0.94);
-            out.MOuttake2.setPower(0.94);
+            out.MOuttake1.setPower(0.98);
+            out.MOuttake2.setPower(0.98);
             sleep(300);
             assort.Assortment1.setPosition(0.5);
             assort.Assortment2.setPosition(0.5);
@@ -56,7 +56,7 @@ public class AutoDeparteAlbastru extends LinearOpMode {
             sleep(300);
             assort.Assortment1.setPosition(0.85);
             assort.Assortment2.setPosition(0.85);
-            sleep(1000);
+            sleep(1200);
             assort.Up.setPosition(0.3);
             sleep(600);
             assort.Up.setPosition(0);
@@ -85,10 +85,10 @@ public class AutoDeparteAlbastru extends LinearOpMode {
             sleep(580);
             drive.rotateR();
             sleep(370);
-            out.MOuttake1.setPower(0.94);
-            out.MOuttake2.setPower(0.94);
+            out.MOuttake1.setPower(0.99);
+            out.MOuttake2.setPower(0.99);
             drive.forward();
-            out.TOuttake.setPosition(0.83);
+            out.TOuttake.setPosition(0.85);
             sleep(165);
             drive.strafeR();
             sleep(476);
@@ -103,9 +103,9 @@ public class AutoDeparteAlbastru extends LinearOpMode {
             assort.Up.setPosition(0.3);
             sleep(600);
             assort.Up.setPosition(0);
-            out.TOuttake.setPosition(0.8);
-            out.MOuttake1.setPower(0.94);
-            out.MOuttake2.setPower(0.94);
+            out.TOuttake.setPosition(0.85);
+            out.MOuttake1.setPower(0.98);
+            out.MOuttake2.setPower(0.98);
             sleep(300);
             assort.Assortment1.setPosition(0.5);
             assort.Assortment2.setPosition(0.5);
@@ -113,7 +113,9 @@ public class AutoDeparteAlbastru extends LinearOpMode {
             assort.Up.setPosition(0.28);
             sleep(600);
             assort.Up.setPosition(0);
-            out.TOuttake.setPosition(0.83);
+            out.MOuttake1.setPower(0.99);
+            out.MOuttake2.setPower(0.99);
+            out.TOuttake.setPosition(0.85);
             sleep(300);
             assort.Assortment1.setPosition(0.85);
             assort.Assortment2.setPosition(0.85);
@@ -121,10 +123,14 @@ public class AutoDeparteAlbastru extends LinearOpMode {
             assort.Up.setPosition(0.3);
             sleep(600);
             assort.Up.setPosition(0);
-            out.TOuttake.setPosition(0.83);
+            out.TOuttake.setPosition(0.85);
             sleep(300);
             out.MOuttake2.setPower(0);
             out.MOuttake1.setPower(0);
+            sleep(100);
+            drive.backward();
+            sleep(400);
+            drive.stop();
             sleep(300000000);
         }
     }

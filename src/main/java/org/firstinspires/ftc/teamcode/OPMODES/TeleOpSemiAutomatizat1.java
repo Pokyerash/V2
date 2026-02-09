@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.OPMODES;
+/*package org.firstinspires.ftc.teamcode.OPMODES;
 
 import com.acmerobotics.dashboard.FtcDashboard;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
@@ -66,9 +66,9 @@ public class TeleOpSemiAutomatizat1 extends LinearOpMode {
             drive.RightFront.setPower(-forward - strafe - rotate);
             drive.LeftFront.setPower(-forward + strafe + rotate);
 
-            switch (scoreState) {
+           /* switch (scoreState) {
                 case Score_START:
-                    if (gamepad2.triangle || gamepad1.right_bumper) {
+
                         out.MOuttake1.setPower(OPIPIDController(2296, out.MOuttake1.getVelocity()));
                         out.MOuttake2.setPower(OPIPIDController(2296, out.MOuttake2.getVelocity()));
                         assortment.Assortment1.setPosition(0.12);
@@ -78,7 +78,7 @@ public class TeleOpSemiAutomatizat1 extends LinearOpMode {
                           assortment.Up.setPosition(0.5);
                         }
                         if(timer.milliseconds() > 300 && timer.milliseconds() < 320){assortment.Up.setPosition(0);
-                        }
+
                         scoreState = ScoreState.Score_NEXT;
                     }
                     break;
@@ -101,7 +101,15 @@ public class TeleOpSemiAutomatizat1 extends LinearOpMode {
                         scoreState = ScoreState.Score_STOP;
                     }
                     break;
-            }
+
+
+
+
+
+
+
+        }
+
 
             if(gamepad2.right_trigger > 0 || gamepad1.right_trigger > 0){
                 in.Collect.setPower(CPIPIDController(20000, in.Collect.getVelocity()));
@@ -198,3 +206,5 @@ public class TeleOpSemiAutomatizat1 extends LinearOpMode {
     }
 
 }
+
+ */

@@ -90,13 +90,25 @@ public class Outtake {
     public class ARed implements Action {
         @Override
         public boolean run(@NonNull TelemetryPacket telemetryPacket) {
-            TOuttake.setPosition(0.25);//28
+            TOuttake.setPosition(0.28);//28
             return false;
         }
     }
 
     public Action ARed(){
         return new ARed();
+    }
+
+    public class ARed1 implements Action {
+        @Override
+        public boolean run(@NonNull TelemetryPacket telemetryPacket) {
+            TOuttake.setPosition(0.24);//28
+            return false;
+        }
+    }
+
+    public Action ARed1(){
+        return new ARed1();
     }
 
     public class AReset implements Action {
