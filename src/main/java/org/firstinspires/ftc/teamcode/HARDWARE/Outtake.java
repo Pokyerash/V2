@@ -36,6 +36,39 @@ public class Outtake {
         TOuttake.setPosition(0.5);
     }
 
+    public void initOuttakeAR(HardwareMap hardwareMap){
+
+        AOuttake = hardwareMap.get(Servo.class, "Unghi");
+        TOuttake = hardwareMap.get(Servo.class, "GearOut");
+        MOuttake1 = hardwareMap.get(DcMotorEx.class, "Outtake1");
+        MOuttake2 = hardwareMap.get(DcMotorEx.class, "Outtake2");
+
+        MOuttake1.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        MOuttake1.setDirection(DcMotorSimple.Direction.FORWARD);
+        MOuttake1.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+
+        MOuttake2.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        MOuttake2.setDirection(DcMotorSimple.Direction.REVERSE);
+        MOuttake2.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+
+        AOuttake.setPosition(0.98);
+        TOuttake.setPosition(0.24);
+    }
+
+    public class StartOuttakeF0 implements Action {
+        @Override
+        public boolean run(@NonNull TelemetryPacket telemetryPacket) {
+            MOuttake1.setPower(0.92);
+            MOuttake2.setPower(0.92);
+            return false;
+        }
+    }
+
+    public Action StartOuttakeF0(){
+        return new StartOuttakeF0();
+    }
+
+
     public class StartOuttakeF implements Action {
         @Override
         public boolean run(@NonNull TelemetryPacket telemetryPacket) {
@@ -47,6 +80,19 @@ public class Outtake {
 
     public Action StartOuttakeF(){
         return new StartOuttakeF();
+    }
+
+    public class StartOuttakeF1 implements Action {
+        @Override
+        public boolean run(@NonNull TelemetryPacket telemetryPacket) {
+            MOuttake1.setPower(0.98);
+            MOuttake2.setPower(0.98);
+            return false;
+        }
+    }
+
+    public Action StartOuttakeF1(){
+        return new StartOuttakeF1();
     }
 
     public class StartOuttakeC implements Action {

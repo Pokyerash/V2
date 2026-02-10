@@ -35,36 +35,28 @@ public class AutoRosuPrimitivaDeparte extends LinearOpMode {
     Outtake out = new Outtake();
     public Limelight3A lime;
 
-    public enum Motif { MOTIF_1,
-        MOTIF_2,
-        MOTIF_3
-    };
 
     @Override
     public void runOpMode() throws InterruptedException {
 
         assort.initAssortmentA(hardwareMap);
         in.initIntake(hardwareMap);
-        out.initOuttake(hardwareMap);
+        out.initOuttakeAR(hardwareMap);
         drivetrain.initDrivetrain(hardwareMap);
         Pose2d initialPose = new Pose2d(10.12, -64, Math.toRadians(90));
         MecanumDrive drive = new MecanumDrive(hardwareMap, initialPose);
 
         TrajectoryActionBuilder pos3_1 = drive.actionBuilder(initialPose)
                 .lineToYConstantHeading(-44);
-        Pose2d endPos3_1 = new Pose2d(10.12, -44, Math.toRadians(90));
+        Pose2d endPos3_1 = new Pose2d(10.12, -43, Math.toRadians(90));
 
         TrajectoryActionBuilder pos3_2 = drive.actionBuilder(endPos3_1)
                 .turnTo(Math.toRadians(0));
-        Pose2d endPos3_2 = new Pose2d(10.12, -44, Math.toRadians(0));
+        Pose2d endPos3_2 = new Pose2d(10.12, -43, Math.toRadians(0));
 
         TrajectoryActionBuilder pos3_3 = drive.actionBuilder(endPos3_2)
                 .lineToXConstantHeading(62);
         Pose2d endPos3_3 = new Pose2d(62, -44, Math.toRadians(0));
-
-        TrajectoryActionBuilder pos3_3_1 = drive.actionBuilder(endPos3_3)
-                        .lineToXConstantHeading(58);
-        Pose2d endPos3_3_1 = new Pose2d(58, -44, Math.toRadians(0));
 
         TrajectoryActionBuilder pos3_3_2 = drive.actionBuilder(endPos3_3)
                 .lineToXConstantHeading(64);
@@ -81,13 +73,23 @@ public class AutoRosuPrimitivaDeparte extends LinearOpMode {
                         .lineToYConstantHeading(-20)
                 .waitSeconds(0.1)
                 .turnTo(Math.toRadians(0))
-                .afterTime(0.4, in.StartIntake())
-                .lineToXConstantHeading(60)
-                .afterTime(0.5, assort.Collect1())
-                //.afterTime(0.8, assort.Collect2())
-                //.afterTime(0.9, assort.Collect3())
-        ;
+                .lineToXConstantHeading(35);
+        Pose2d endPos3_5 = new Pose2d(35, -20, Math.toRadians(0));
 
+        TrajectoryActionBuilder pos3_6 = drive.actionBuilder(endPos3_5)
+                .lineToXConstantHeading(45);
+        Pose2d endPos3_6 = new Pose2d(45, -20, Math.toRadians(0));
+
+        TrajectoryActionBuilder pos3_7 = drive.actionBuilder(endPos3_6)
+                .lineToXConstantHeading(60);
+        Pose2d endPos3_7 = new Pose2d(60, -20, Math.toRadians(0));
+
+        TrajectoryActionBuilder pos3_9 = drive.actionBuilder(endPos3_7)
+                        .lineToXConstantHeading(10.12)
+                                .waitSeconds(0.3)
+                                        .turnTo(Math.toRadians(90))
+                                                .waitSeconds(0.1)
+                                                        .lineToYConstantHeading(-44);
 
 
 
@@ -99,25 +101,27 @@ public class AutoRosuPrimitivaDeparte extends LinearOpMode {
                 Action trajectory1 = pos3_1.build();
                 Action trajectory2 = pos3_2.build();
                 Action trajectory3 = pos3_3.build();
-                Action trajectory3_1 = pos3_3_1.build();
                 Action trajectory3_2 = pos3_3_2.build();
                 Action trajectory4 = pos3_4.build();
                 Action trajectory5 = pos3_5.build();
+                Action trajectory6 = pos3_6.build();
+                Action trajectory7 = pos3_7.build();
+                Action trajectory9 = pos3_9.build();
 
                 Actions.runBlocking(
                         new ParallelAction(
                                 trajectory1,
-                                out.StartOuttakeF(),
-                                out.ARed1()
+                                out.StartOuttakeF0()
                         )
                 );
 
                 Actions.runBlocking(
                         new SequentialAction(
                                 assort.Shoot1(),
-                                new SleepAction(0.5),
+                                new SleepAction(0.4),
                                 assort.RiseUp(),
                                 new SleepAction(0.2),
+                                out.StartOuttakeF(),
                                 assort.GoDown(),
                                 new SleepAction(0.2),
                                 assort.Shoot2(),
@@ -125,12 +129,14 @@ public class AutoRosuPrimitivaDeparte extends LinearOpMode {
                                 assort.RiseUp(),
                                 new SleepAction(0.2),
                                 assort.GoDown(),
+                                out.StartOuttakeF1(),
                                 new SleepAction(0.2),
                                 assort.Shoot3(),
                                 new SleepAction(0.5),
                                 assort.RiseUp(),
                                 new SleepAction(0.2),
                                 assort.GoDown(),
+                                new SleepAction(0.4),
                                 out.StopOuttake(),
                                 trajectory2
                         )
@@ -147,30 +153,86 @@ public class AutoRosuPrimitivaDeparte extends LinearOpMode {
 
                 Actions.runBlocking(
                         new SequentialAction(
-                                trajectory3_1,
                                 new SleepAction(0.2),
                                 assort.Collect2(),
                                 trajectory3_2,
                                 new SleepAction(0.2),
+                                in.StopIntake(),
+                                out.ARed(),
                                 trajectory4,
-                                new SleepAction(0.5),
+                                out.StartOuttakeF1(),
                                 new SleepAction(0.3),
                                 assort.Shoot1(),
-                                new SleepAction(0.9),
+                                new SleepAction(0.5),
                                 assort.RiseUp(),
                                 new SleepAction(0.3),
                                 assort.GoDown(),
                                 new SleepAction(0.2),
                                 assort.Shoot3(),
-                                new SleepAction(0.9),
+                                new SleepAction(0.5),
                                 assort.RiseUp(),
                                 new SleepAction(0.3),
                                 assort.GoDown(),
-                                new SleepAction(0.4),
-                                trajectory5
+                                out.StopOuttake(),
+                                in.StartIntake(),
+                                new SleepAction(0.5)
                         )
                 );
 
+            Actions.runBlocking(
+                    new ParallelAction(
+                            trajectory5,
+                            assort.Collect3()
+                    )
+            );
+
+            Actions.runBlocking(
+                    new ParallelAction(
+                            trajectory6,
+                            assort.Collect2()
+                    )
+            );
+
+            Actions.runBlocking(
+                    new ParallelAction(
+                            trajectory7,
+                            assort.Collect1(),
+                            new SleepAction(0.2),
+                            in.StopIntake()
+                    )
+            );
+
+            Actions.runBlocking(
+                    new ParallelAction(
+                            trajectory9,
+                            assort.Shoot3(),
+                            out.ARed1(),
+                            out.StartOuttakeF()
+                            )
+            );
+
+            Actions.runBlocking(
+                    new SequentialAction(
+                            new SleepAction(0.1),
+                            assort.RiseUp(),
+                            new SleepAction(0.2),
+                            assort.GoDown(),
+                            new SleepAction(0.2),
+                            assort.Shoot2(),
+                            new SleepAction(0.5),
+                            assort.RiseUp(),
+                            new SleepAction(0.2),
+                            assort.GoDown(),
+                            new SleepAction(0.2),
+                            assort.Shoot1(),
+                            new SleepAction(0.5),
+                            assort.RiseUp(),
+                            new SleepAction(0.2),
+                            assort.GoDown(),
+                            new SleepAction(0.3),
+                            out.StopOuttake()
+                    )
+            );
 
 
 

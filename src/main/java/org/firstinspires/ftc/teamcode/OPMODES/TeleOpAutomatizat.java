@@ -1,7 +1,5 @@
 package org.firstinspires.ftc.teamcode.OPMODES;
 
-import static org.firstinspires.ftc.vision.opencv.PredominantColorProcessor.Swatch.PURPLE;
-
 import android.graphics.Color;
 
 import com.acmerobotics.dashboard.FtcDashboard;
@@ -30,11 +28,17 @@ public class TeleOpAutomatizat extends LinearOpMode {
     double CkD = 0;
     private double ClastError = 0;
     ElapsedTime Ctimer = new ElapsedTime();
+    ElapsedTime BzzzbzzzzThomas = new ElapsedTime();
+    ElapsedTime timer = new ElapsedTime();
 
     double OintegralSum = 0;
     double OkP = 0.15;
     double OkI = 0.05;
     double OkD = 0;
+    int LazeaEsteSmecher=0;
+    int SebiEsteBossul=0;
+    int ChezuEsteTatalLor=0;
+
     private double OlastError = 0;
     ElapsedTime Otimer = new ElapsedTime();
 
@@ -47,7 +51,7 @@ public class TeleOpAutomatizat extends LinearOpMode {
 
     enum ScoreState { Score_START,
         Score_NEXT,
-        Score_STOP
+        Score_RESET, Score_STOP
     }
 
     public String detectArtefactColor() {
@@ -71,6 +75,10 @@ public class TeleOpAutomatizat extends LinearOpMode {
 
         return "NONE";
     }
+    int GoDownRequiered1 = 0;
+    int GoDownRequiered2 = 0;
+    int GoDownRequiered3 = 0;
+    int resetRequiered = 0;
 
     public void runOpMode(){
 
@@ -80,6 +88,9 @@ public class TeleOpAutomatizat extends LinearOpMode {
         assortment.initAssortmentT(hardwareMap);
         CollectState collectState = CollectState.Collect_START;
         ScoreState scoreState = ScoreState.Score_START;
+        ElapsedTime BzzzbzzzzThomas = new ElapsedTime();
+        BzzzbzzzzThomas.time();
+
 
         waitForStart();
         while (opModeIsActive() && !isStopRequested()){
@@ -97,32 +108,48 @@ public class TeleOpAutomatizat extends LinearOpMode {
 
             switch (collectState){ case Collect_START: if(gamepad2.right_trigger > 0 || gamepad1.right_trigger > 0) {
                 in.Collect.setPower(CPIPIDController(20000, in.Collect.getVelocity()));
-                if (artefact.equals("GREEN") || artefact.equals("PURPLE")) {
-                    assortment.Assortment1.setPosition(0.42);
-                    assortment.Assortment2.setPosition(0.42);
-                    collectState = CollectState.Collect_NEXT;
-                }
-
+                LazeaEsteSmecher=0;
+                SebiEsteBossul=0;
+                ChezuEsteTatalLor=0;
             }
+                    while (LazeaEsteSmecher==0 && BzzzbzzzzThomas.milliseconds()>500 &&(artefact.equals("GREEN") || artefact.equals("PURPLE"))) {
+                        assortment.Assortment1.setPosition(0.42);
+                        assortment.Assortment2.setPosition(0.42);
+                        collectState = CollectState.Collect_NEXT;
+                        LazeaEsteSmecher=1;
+                        ChezuEsteTatalLor=0;
+                        BzzzbzzzzThomas.reset();
+                    }
+
+
+
                 break;
 
                 case Collect_NEXT:
-                    if(artefact.equals("GREEN") || artefact.equals("PURPLE")){
+                    while(SebiEsteBossul==0 && BzzzbzzzzThomas.milliseconds()>500 && (artefact.equals("GREEN") || artefact.equals("PURPLE"))){
                                          assortment.Assortment1.setPosition(0.79);
                                          assortment.Assortment2.setPosition(0.79);
-                                         collectState = CollectState.Collect_STOP;}
+                                         collectState = CollectState.Collect_STOP;
+                                         SebiEsteBossul=1;
+                                         LazeaEsteSmecher=0;
+                                         BzzzbzzzzThomas.reset();
+                    }
                 break;
 
                 case Collect_STOP: if(assortment.Assortment1.getPosition() == 0.79){
-                    if(artefact.equals("GREEN") || artefact.equals("PURPLE")){ in.Collect.setPower(0);
-                                         collectState = CollectState.Collect_START;}}
+                    while(ChezuEsteTatalLor==0 && BzzzbzzzzThomas.milliseconds()>500 && (artefact.equals("GREEN") || artefact.equals("PURPLE"))){ in.Collect.setPower(0);
+                                         collectState = CollectState.Collect_START;
+                                         ChezuEsteTatalLor=1;
+                                         SebiEsteBossul=1;
+                                         LazeaEsteSmecher=1;
+                    }}
                 break;
             }
 
 
 
 
-            switch (scoreState){ case Score_START: if(gamepad2.triangle || gamepad1.triangle){ assortment.Assortment1.setPosition(0.048);
+            /*switch (scoreState){ case Score_START: if(gamepad2.triangle || gamepad1.triangle){ assortment.Assortment1.setPosition(0.048);
                                                                    assortment.Assortment2.setPosition(0.048);
                                                                    sleep(1000);
                                                                    assortment.Up.setPosition(1);
@@ -158,6 +185,77 @@ public class TeleOpAutomatizat extends LinearOpMode {
                     scoreState = ScoreState.Score_START;
             break;
             }
+
+             */
+
+            switch (scoreState) {
+                case Score_START:
+                    if (gamepad2.triangle || gamepad1.triangle) {
+                        GoDownRequiered1 = 1;
+                        out.MOuttake1.setPower(0.8);
+                        out.MOuttake2.setPower(0.8);
+                        assortment.Assortment1.setPosition(0.85);
+                        assortment.Assortment2.setPosition(0.85);
+                    }
+                    if(assortment.Assortment1.getPosition() == 0.85 || assortment.Assortment2.getPosition() == 0.85 && GoDownRequiered1 == 1){
+                        timer.reset();
+                    }
+                    if(timer.seconds() > 1 && GoDownRequiered1 == 1){
+                        assortment.Up.setPosition(0.3);
+                    }
+                    if(timer.seconds() > 1.3 && GoDownRequiered1 == 1){
+                        assortment.Up.setPosition(0);
+                    }
+                    if (timer.seconds() > 1.5 && GoDownRequiered1 == 1) {
+                        GoDownRequiered1 = 0;
+                        resetRequiered = 1;
+                        scoreState = ScoreState.Score_NEXT;
+                    }
+                    break;
+
+                    case Score_NEXT:
+                    if(resetRequiered == 1){
+                        resetRequiered = 0;
+                        timer.reset();
+                    }
+                    assortment.Assortment1.setPosition(0.5);
+                    assortment.Assortment2.setPosition(0.5);
+                    if(timer.seconds() > 0.6){
+                        assortment.Up.setPosition(0.3);
+                    }
+                    if(timer.seconds() > 1){
+                        assortment.Up.setPosition(0);
+                        resetRequiered = 1;
+                        scoreState = ScoreState.Score_STOP;
+                    }
+                    break;
+
+                    case Score_STOP:
+                        if(resetRequiered == 1){
+                            timer.reset();
+                            resetRequiered = 0;
+                        }
+                        if(timer.seconds() > 0.4) {
+                            assortment.Assortment1.setPosition(0.12);
+                            assortment.Assortment2.setPosition(0.12);
+                        }
+                        if(timer.seconds() > 0.8){
+                            assortment.Up.setPosition(0.3);
+                        }
+
+                        if(timer.seconds() > 1.2){
+                            assortment.Up.setPosition(0);
+                            out.MOuttake1.setPower(0);
+                            out.MOuttake2.setPower(0);
+                            scoreState = ScoreState.Score_START;
+                        }
+                    break;
+            }
+
+            telemetry.addData("State", scoreState);
+            telemetry.addData("Timp", timer.milliseconds());
+            telemetry.addData("Variabila", GoDownRequiered2);
+            telemetry.update();
 
             int r = assortment.Sensor1.red();
             int g = assortment.Sensor1.green();
